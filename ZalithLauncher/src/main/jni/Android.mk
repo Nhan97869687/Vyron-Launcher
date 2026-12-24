@@ -17,6 +17,9 @@ LOCAL_LDLIBS := -ldl -llog -landroid
 LOCAL_MODULE := pojavexec
 LOCAL_SHARED_LIBRARIES := driver_helper
 LOCAL_CFLAGS += -rdynamic
+ifneq ($(NDK_DEBUG),1)
+LOCAL_CFLAGS += -O3
+endif
 LOCAL_C_INCLUDES := $(LOCAL_PATH)
 LOCAL_SRC_FILES := \
     bigcoreaffinity.c \

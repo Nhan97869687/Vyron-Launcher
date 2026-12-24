@@ -254,6 +254,16 @@ class GameLauncher(
         if (Renderers.isCurrentRendererValid()) {
             args.add("-Dorg.lwjgl.opengl.libname=${getGameRendererLibrary(version, configuredRenderer)}")
         }
+        // Mặc định dùng G1GC với mục tiêu pause ngắn nếu người dùng chưa chỉ định GC khác
+        val hasCustomGc = args.any { arg ->
+            arg.startsWith("-XX:+Use") && arg.endsWith("GC")
+        }
+        if (!hasCustomGc) {
+            args.add("-XX:+UseG1GC")
+            if (args.none { it.startsWith("-XX:MaxGCPauseMillis") }) {
+                args.add("-XX:MaxGCPauseMillis=50")
+            }
+        }
     }
 
     private suspend fun launchGame(
